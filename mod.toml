@@ -1,0 +1,159 @@
+name = "XIV Bar"
+version = "0.1.0"
+description = "Your HP, MP and TP as three bars at the bottom of the screen, in the look of Final Fantasy XIV or XI (port of the Windower addon xivbar)."
+authors = ["delphyne", "Edeon (the Windower addon)"]
+# Reading your HP, MP and TP and drawing over the game need no permission.
+permissions = []
+
+[settings.theme]
+type = "enum"
+options = ["ffxiv", "ffxi", "ffxiv-legacy"]
+default = "ffxiv"
+label = "Theme"
+help = "The bars' art. A theme of your own is a folder in themes/ with the same five images; name it with /lua set xivbar theme <folder>."
+
+[settings.compact]
+type = "bool"
+default = false
+label = "Compact"
+help = "A narrower set of bars, for a small window."
+
+[settings.scale]
+type = "number"
+default = 1.0
+min = 0.5
+max = 3.0
+step = 0.1
+label = "Size"
+help = "The bars' size, as a multiple of the interface's own scale."
+
+[settings.offset_x]
+type = "int"
+default = 0
+min = -1000
+max = 1000
+step = 10
+label = "Offset X"
+help = "Moves the bars left (negative) or right from the middle of the screen."
+
+[settings.offset_y]
+type = "int"
+default = 0
+min = -1000
+max = 1000
+step = 10
+label = "Offset Y"
+help = "Moves the bars up (negative) or down from their place near the bottom of the screen."
+
+[settings.dim_tp_bar]
+type = "bool"
+default = true
+label = "Dim TP Bar"
+help = "Draws the TP bar dimmer until you have 1000 TP."
+
+[settings.font]
+type = "enum"
+options = ["UI", "Game", "Regular", "Bold"]
+default = "UI"
+label = "Font"
+help = "The numbers' font: the interface's own, the game's, or the modern interface's regular or bold face."
+
+[settings.text_size]
+type = "int"
+default = 14
+min = 6
+max = 40
+step = 1
+label = "Text Size"
+help = "The size of the HP, MP and TP numbers."
+
+[settings.text_offset]
+type = "int"
+default = 0
+min = -100
+max = 100
+step = 1
+label = "Text Offset"
+help = "Moves the numbers left (negative) or right."
+
+[settings.text_colour]
+type = "colour"
+default = [253, 252, 250, 255]
+label = "Text Colour"
+help = "The colour of the HP, MP and TP numbers."
+
+[settings.full_tp_colour]
+type = "colour"
+default = [80, 180, 250, 255]
+label = "Full TP Colour"
+help = "The colour of the TP number at 1000 TP and above."
+
+[settings.stroke_width]
+type = "int"
+default = 2
+min = 0
+max = 4
+step = 1
+label = "Text Outline"
+help = "The width of the outline round the numbers; 0 for none."
+
+[settings.stroke_colour]
+type = "colour"
+default = [50, 50, 50, 200]
+label = "Text Outline Colour"
+help = "The outline's colour. The ffxiv theme always uses its own."
+
+# The bars' geometry inside the background image: only a theme of your own needs these changed.
+[settings.bar_width]
+type = "int"
+default = 132
+min = 40
+max = 240
+step = 1
+label = "Bar Width"
+help = "The width of each bar's fill. For a theme of your own."
+
+[settings.bar_spacing]
+type = "int"
+default = 18
+min = 0
+max = 100
+step = 1
+label = "Bar Spacing"
+help = "The gap between the bars. For a theme of your own."
+
+[settings.bar_offset]
+type = "int"
+default = 0
+min = -100
+max = 100
+step = 1
+label = "Bar Offset"
+help = "Moves the bars' fills left (negative) or right inside the background. For a theme of your own."
+
+[settings.compact_bar_width]
+type = "int"
+default = 116
+min = 40
+max = 240
+step = 1
+label = "Compact Bar Width"
+help = "Bar Width with Compact on."
+
+[settings.compact_bar_spacing]
+type = "int"
+default = 16
+min = 0
+max = 100
+step = 1
+label = "Compact Bar Spacing"
+help = "Bar Spacing with Compact on."
+
+[settings.compact_bar_offset]
+type = "int"
+default = 0
+min = -100
+max = 100
+step = 1
+label = "Compact Bar Offset"
+help = "Bar Offset with Compact on."
