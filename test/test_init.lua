@@ -78,7 +78,7 @@ return {
     T.equal(c.hud.background.path, "themes/ffxiv/bar_bg.png")
     T.equal({ c.hud.hp.x, c.hud.mp.x, c.hud.tp.x }, { 739, 899, 1059 })
     T.equal({ c.hud.hp_text.text, c.hud.mp_text.text, c.hud.tp_text.text }, { "1000", "500", "0" })
-    T.equal({ c.hud.hp_text.align, c.hud.hp_text.x }, { "right", 789 })
+    T.equal({ c.hud.hp_text.align, c.hud.hp_text.x }, { "right", 871 })
   end,
 
   ["a fill eases to its percentage and stops there"] = function()

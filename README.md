@@ -70,6 +70,8 @@ The client's own HP, MP and TP display stays as it is.
   pixels.
 - The background is drawn at the bundled images' size (472 by 24, compact 421 by 24) rather than at the image's own,
   so a custom background of another size is stretched to that.
+- Each number is right-aligned to the right end of its bar; the addon started it part way along the bar. Text Offset
+  still moves it.
 - The numbers use one of the client's fonts (the Font setting) rather than any installed font, and their size is
   matched to the addon's point sizes by eye.
 - The fills slide at the same speed whatever the frame rate; the addon moved them once per rendered frame.

@@ -12,7 +12,6 @@ local BG_WIDTH, BG_WIDTH_COMPACT = 472, 421  -- the background images' own sizes
 local TOTAL_WIDTH, TOTAL_WIDTH_COMPACT = 472, 422  -- what the addon centres on
 local FROM_BOTTOM = 60
 local BAR_LEFT = { 15, 25, 35 }
-local TEXT_RIGHT = { 65, 80, 90 }
 -- The ffxiv theme always draws its numbers with this outline, whatever the settings say.
 local FFXIV_STROKE = { 80, 70, 30, 150 }
 
@@ -37,7 +36,7 @@ end
 -- The places, in window pixels.
 --   t: M.theme's result; o: offset_x, offset_y, text_offset; width, height: the window; k: pixels per UI unit
 -- Returns { background = {x, y, w, h}, hp = {x, y, h, text_x, text_y}, mp = ..., tp = ..., k = k }: a bar's x and y
--- are its left end and top, text_x the right edge of its number.
+-- are its left end and top, text_x the right edge of its number: the bar's right end.
 function M.place(t, o, width, height, k)
   local x = width / 2 - t.total_width * k / 2 + o.offset_x * k
   local y = height - FROM_BOTTOM * k + o.offset_y * k
@@ -51,7 +50,8 @@ function M.place(t, o, width, height, k)
       x = math.floor(x + (BAR_LEFT[i] + t.bar_offset + pitch * (i - 1)) * k),
       y = math.floor(y + 2 * k),
       h = BAR_HEIGHT * k,
-      text_x = math.floor(x + (TEXT_RIGHT[i] + o.text_offset + pitch * (i - 1)) * k),
+      -- The number ends where the bar does. (The addon started it 50 or 55 into the bar and let it run right.)
+      text_x = math.floor(x + (BAR_LEFT[i] + t.bar_offset + pitch * (i - 1) + t.bar_width + o.text_offset) * k),
       text_y = math.floor(y + 2 * k),
     }
   end

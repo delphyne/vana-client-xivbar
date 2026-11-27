@@ -40,7 +40,8 @@ return {
     T.equal(at.background, { x = 724, y = 1020, w = 472, h = 24 })
     T.equal({ at.hp.x, at.mp.x, at.tp.x }, { 724 + 15, 724 + 25 + 150, 724 + 35 + 300 })
     T.equal({ at.hp.y, at.hp.h }, { 1022, 8 })
-    T.equal({ at.hp.text_x, at.mp.text_x, at.tp.text_x }, { 724 + 65, 724 + 80 + 150, 724 + 90 + 300 })
+    -- Each number's right edge is its bar's right end.
+    T.equal({ at.hp.text_x, at.mp.text_x, at.tp.text_x }, { 724 + 15 + 132, 724 + 25 + 150 + 132, 724 + 35 + 300 + 132 })
   end,
 
   ["offsets and the scale move and size everything"] = function()
@@ -49,7 +50,7 @@ return {
     -- x = 1000 - 472 + 20 = 548, y = 1000 - 120 - 40 = 840
     T.equal(at.background, { x = 548, y = 840, w = 944, h = 48 })
     T.equal({ at.hp.x, at.hp.y, at.hp.h }, { 548 + 30, 844, 16 })
-    T.equal(at.hp.text_x, 548 + 140)
+    T.equal(at.hp.text_x, 548 + (15 + 132 + 5) * 2)
   end,
 
   ["a percentage fills that part of the bar, rounded down"] = function()
